@@ -4,17 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Carceglia Team Pretorianos | Gestión Integral BJJ</title>
-    <!-- Tailwind CSS vía CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
   <body class="bg-slate-900 min-h-screen text-slate-100 flex flex-col">
-    <!-- Contenedor Principal -->
     <main class="max-w-7xl mx-auto p-4 md:p-8 flex-grow w-full">
-      <!-- Título Principal con Escudos Equilibrados -->
+      <!-- Header -->
       <header
         class="mb-6 border-b border-slate-800 pb-4 flex flex-col sm:flex-row items-center justify-between gap-4"
       >
-        <!-- Escudo Izquierda (Carceglia) -->
         <div
           class="flex-shrink-0 w-28 h-28 sm:w-32 sm:h-32 rounded-full border-2 border-amber-500 shadow-lg overflow-hidden bg-slate-950 flex items-center justify-center"
         >
@@ -25,7 +22,6 @@
           />
         </div>
 
-        <!-- Títulos Centrales -->
         <div class="text-center flex-grow">
           <h1
             class="text-3xl font-extrabold tracking-wider text-amber-500 uppercase"
@@ -37,19 +33,18 @@
           </p>
         </div>
 
-        <!-- Escudo Derecha (Pretorianos) -->
         <div
           class="flex-shrink-0 w-28 h-28 sm:w-32 sm:h-32 rounded-full border-2 border-amber-500 shadow-lg overflow-hidden bg-slate-950 flex items-center justify-center"
         >
           <img
-            src="img/escudo-pretorianos.png"
+            src="./img/escudo-pretorianos.png"
             alt="Escudo Pretorianos"
             class="w-full h-full object-contain p-0.5"
           />
         </div>
       </header>
 
-      <!-- Pestañas de Navegación (Tabs) -->
+      <!-- Pestañas de Navegación -->
       <nav
         class="flex flex-wrap justify-center gap-2 mb-8 bg-slate-800/60 p-2 rounded-xl border border-slate-700"
       >
@@ -83,7 +78,6 @@
       <!-- VISTA 1: DASHBOARD & FINANZAS (Mensual)    -->
       <!-- ========================================== -->
       <section id="view-dashboard" class="space-y-8 view-section">
-        <!-- Selector de Mes Global para Finanzas -->
         <div
           class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md"
         >
@@ -105,9 +99,8 @@
           </div>
         </div>
 
-        <!-- Tarjetas de Estadísticas Globales (3 Tarjetas con sub-indicadores) -->
+        <!-- Tarjetas de Estadísticas Globales -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- 1. Total Alumnos + Inactivos -->
           <div
             class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-md flex flex-col justify-between"
           >
@@ -131,7 +124,6 @@
             </div>
           </div>
 
-          <!-- 2. Alumnos Activos + A prueba -->
           <div
             class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-md flex flex-col justify-between"
           >
@@ -157,7 +149,6 @@
             </div>
           </div>
 
-          <!-- 3. Cuotas al Día + Pendientes de pago -->
           <div
             class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-md flex flex-col justify-between"
           >
@@ -182,7 +173,7 @@
           </div>
         </div>
 
-        <!-- Calculadora Financiera (Carlos vs Vos) -->
+        <!-- Desglose Financiero -->
         <div
           class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-md"
         >
@@ -193,7 +184,6 @@
           </h2>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            <!-- 1. Recaudación Bruta -->
             <div
               class="bg-slate-900 p-5 rounded-lg border border-slate-700 flex flex-col justify-between"
             >
@@ -211,11 +201,10 @@
               <span
                 id="desc-recaudacion"
                 class="text-xs text-slate-500 mt-3 block"
-                >Cuotas cobradas al día / parcial</span
+                >Cuotas cobradas en el mes</span
               >
             </div>
 
-            <!-- 2. Total Compromiso con Carlos -->
             <div
               class="bg-slate-900 p-5 rounded-lg border border-slate-700 flex flex-col justify-between"
             >
@@ -235,19 +224,16 @@
               >
             </div>
 
-            <!-- 3. Control de Pago al 10 y Saldo Pendiente a Carlos -->
             <div
               class="bg-slate-900 p-5 rounded-lg border border-amber-500/40 flex flex-col justify-between"
             >
               <div>
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <label
-                    for="input-pagado-carlos"
-                    class="text-xs text-slate-400 uppercase tracking-wider"
-                  >
-                    Pagado a Carlos (al 10)
-                  </label>
-                </div>
+                <label
+                  for="input-pagado-carlos"
+                  class="text-xs text-slate-400 uppercase tracking-wider block"
+                >
+                  Pagado a Carlos (al 10)
+                </label>
                 <div class="flex items-center gap-2 mt-1">
                   <span class="text-slate-400 font-bold">$</span>
                   <input
@@ -274,7 +260,6 @@
               </div>
             </div>
 
-            <!-- 4. Tu Ganancia Neta -->
             <div
               class="bg-slate-900 p-5 rounded-lg border border-slate-700 flex flex-col justify-between"
             >
@@ -296,65 +281,143 @@
           </div>
         </div>
 
-        <!-- Panel de Configuración de Tarifas y Acuerdos -->
-        <div
-          class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-md"
-        >
-          <h2
-            class="text-xl font-semibold text-white mb-4 border-b border-slate-700 pb-2"
+        <!-- Configuración de Tarifas + Reglas de Graduación -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Tarifas -->
+          <div
+            class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-md"
           >
-            ⚙️ Configuración de Tarifas y Acuerdos
-          </h2>
-          <form
-            id="form-config"
-            class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end"
+            <h2
+              class="text-lg font-semibold text-white mb-4 border-b border-slate-700 pb-2"
+            >
+              ⚙️ Tarifas y Acuerdos
+            </h2>
+            <form id="form-config" class="space-y-4">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1"
+                  >Valor de Cuota Mensual Fija ($)</label
+                >
+                <input
+                  type="number"
+                  id="cfg-cuota"
+                  class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white font-medium focus:ring-2 focus:ring-amber-500"
+                  required
+                />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1"
+                    >Comisión por Alumno ($)</label
+                  >
+                  <input
+                    type="number"
+                    id="cfg-pago-alumno"
+                    class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white font-medium focus:ring-2 focus:ring-amber-500"
+                    required
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1"
+                    >Servicios Fijos ($)</label
+                  >
+                  <input
+                    type="number"
+                    id="cfg-servicios"
+                    class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white font-medium focus:ring-2 focus:ring-amber-500"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="flex justify-end pt-2">
+                <button
+                  type="submit"
+                  class="bg-amber-600 hover:bg-amber-700 text-slate-950 font-bold px-4 py-2 rounded-lg text-sm transition shadow-md"
+                >
+                  Guardar Tarifas
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Reglas de Graduación (Clases por grado) -->
+          <div
+            class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-md"
           >
-            <div>
-              <label class="block text-xs text-slate-400 mb-1"
-                >Valor de Cuota Mensual ($)</label
-              >
-              <input
-                type="number"
-                id="cfg-cuota"
-                class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white font-medium focus:ring-2 focus:ring-amber-500"
-                required
-              />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1"
-                >Comisión por Alumno a Carlos ($)</label
-              >
-              <input
-                type="number"
-                id="cfg-pago-alumno"
-                class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white font-medium focus:ring-2 focus:ring-amber-500"
-                required
-              />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1"
-                >Servicios Fijos a Carlos ($)</label
-              >
-              <input
-                type="number"
-                id="cfg-servicios"
-                class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white font-medium focus:ring-2 focus:ring-amber-500"
-                required
-              />
-            </div>
-            <div class="md:col-span-3 flex justify-end mt-2">
-              <button
-                type="submit"
-                class="bg-amber-600 hover:bg-amber-700 text-slate-950 font-bold px-4 py-2 rounded-lg text-sm transition shadow-md"
-              >
-                Guardar Configuración
-              </button>
-            </div>
-          </form>
+            <h2
+              class="text-lg font-semibold text-white mb-1 border-b border-slate-700 pb-2"
+            >
+              🥋 Reglas para Sugerir Graduaciones
+            </h2>
+            <p class="text-xs text-slate-400 mb-4">
+              Cantidad de clases estimadas por grado (tira) para activar el
+              aviso en nómina.
+            </p>
+            <form id="form-reglas-graduacion" class="space-y-4">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1"
+                    >⬜ Blanco</label
+                  >
+                  <input
+                    type="number"
+                    id="regla-Blanco"
+                    min="1"
+                    class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white font-medium focus:ring-2 focus:ring-amber-500"
+                    required
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs text-blue-400 mb-1"
+                    >🟦 Azul</label
+                  >
+                  <input
+                    type="number"
+                    id="regla-Azul"
+                    min="1"
+                    class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white font-medium focus:ring-2 focus:ring-amber-500"
+                    required
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs text-purple-400 mb-1"
+                    >🟪 Morado</label
+                  >
+                  <input
+                    type="number"
+                    id="regla-Morado"
+                    min="1"
+                    class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white font-medium focus:ring-2 focus:ring-amber-500"
+                    required
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs text-amber-600 mb-1"
+                    >🟫 Marrón</label
+                  >
+                  <input
+                    type="number"
+                    id="regla-Marrón"
+                    min="1"
+                    class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white font-medium focus:ring-2 focus:ring-amber-500"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="flex justify-end pt-2">
+                <button
+                  type="submit"
+                  class="bg-slate-700 hover:bg-slate-600 text-amber-400 border border-amber-500/30 font-bold px-4 py-2 rounded-lg text-sm transition shadow-md"
+                >
+                  Guardar Reglas de Grado
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       </section>
+
       <!-- ========================================== -->
-      <!-- VISTA 2: INSCRIPCIÓN DE ALUMNOS           -->
+      <!-- VISTA 2: INSCRIPCIÓN DE ALUMNOS            -->
       <!-- ========================================== -->
       <section id="view-inscripcion" class="space-y-8 view-section hidden">
         <div
@@ -480,18 +543,25 @@
       </section>
 
       <!-- ========================================== -->
-      <!-- VISTA 3: NÓMINA GENERAL Y PERFILES          -->
+      <!-- VISTA 3: NÓMINA GENERAL Y PERFILES         -->
       <!-- ========================================== -->
       <section id="view-nomina" class="space-y-8 view-section hidden">
         <div
           class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-md"
         >
+          <!-- Encabezado y Selector de Mes -->
           <div
-            class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6 border-b border-slate-700 pb-4"
+            class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-5 border-b border-slate-700 pb-4"
           >
-            <h2 class="text-xl font-semibold text-white">
-              Nómina General y Control de Cuotas
-            </h2>
+            <div>
+              <h2 class="text-xl font-semibold text-white">
+                Nómina General y Control de Cuotas
+              </h2>
+              <p class="text-xs text-slate-400">
+                Busca alumnos, registra montos abonados y controla progreso de
+                grados.
+              </p>
+            </div>
             <div class="flex items-center space-x-2">
               <label class="text-xs text-slate-400">Mes a gestionar:</label>
               <input
@@ -502,21 +572,75 @@
             </div>
           </div>
 
+          <!-- Barra de Búsqueda y Filtros Rápidos (Estilo Central BJJ) -->
+          <div class="space-y-3 mb-6">
+            <div class="relative">
+              <span
+                class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"
+                >🔍</span
+              >
+              <input
+                type="text"
+                id="buscador-alumnos"
+                placeholder="Buscar por nombre o teléfono..."
+                class="w-full pl-9 pr-4 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white text-sm focus:ring-2 focus:ring-amber-500"
+              />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2" id="filtros-nomina">
+              <button
+                data-filtro="Todos"
+                class="filtro-btn px-3 py-1 rounded-full text-xs font-semibold bg-amber-600 text-slate-950 transition"
+              >
+                Todos
+              </button>
+              <button
+                data-filtro="Activo"
+                class="filtro-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-700 transition"
+              >
+                Activos
+              </button>
+              <button
+                data-filtro="A prueba"
+                class="filtro-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-700 transition"
+              >
+                A prueba
+              </button>
+              <button
+                data-filtro="Inactivo"
+                class="filtro-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-700 transition"
+              >
+                Inactivos
+              </button>
+              <span class="text-slate-600 mx-1">|</span>
+              <button
+                data-filtro="Con deuda"
+                class="filtro-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-rose-400 border border-rose-500/30 hover:bg-rose-500/10 transition"
+              >
+                Con deuda
+              </button>
+              <button
+                data-filtro="Listos para graduar"
+                class="filtro-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/10 transition"
+              >
+                🥋 Listos para graduar
+              </button>
+              <span
+                id="contador-resultados-nomina"
+                class="text-xs text-slate-400 ml-auto"
+              ></span>
+            </div>
+          </div>
+
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
-                <!-- index.html (Dentro de #view-nomina) -->
                 <tr class="border-b border-slate-700 text-slate-400 text-sm">
                   <th class="py-3 px-3 font-medium">Alumno / Contacto</th>
-                  <th class="py-3 px-3 font-medium">Cinturón / Grados</th>
+                  <th class="py-3 px-3 font-medium">Cinturón / Próximo Hito</th>
                   <th class="py-3 px-3 font-medium">Condición</th>
-                  <th class="py-3 px-3 font-medium">
-                    Cuota (Mes Seleccionado)
-                  </th>
-                  <!-- Encabezado actualizado -->
-                  <th class="py-3 px-3 font-medium">
-                    Asistencias (Mes / Total)
-                  </th>
+                  <th class="py-3 px-3 font-medium">Cuota (Mes)</th>
+                  <th class="py-3 px-3 font-medium">Asistencias</th>
                   <th class="py-3 px-3 font-medium text-center">Acciones</th>
                 </tr>
               </thead>
@@ -536,7 +660,7 @@
       </section>
 
       <!-- ========================================== -->
-      <!-- VISTA 4: CONTROL DE ASISTENCIAS POR TURNO   -->
+      <!-- VISTA 4: CONTROL DE ASISTENCIAS POR TURNO  -->
       <!-- ========================================== -->
       <section id="view-asistencias" class="space-y-8 view-section hidden">
         <div
@@ -609,7 +733,7 @@
       </section>
     </main>
 
-    <!-- MODAL DE PERFIL INDIVIDUAL (Oculto por defecto) -->
+    <!-- MODAL DE PERFIL INDIVIDUAL -->
     <div
       id="modal-perfil"
       class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50"
@@ -623,13 +747,110 @@
         >
           &times;
         </button>
-        <div id="contenido-perfil" class="space-y-4">
-          <!-- Se inyectará dinámicamente con JS -->
-        </div>
+        <div id="contenido-perfil" class="space-y-4"></div>
       </div>
     </div>
 
-    <!-- Enlace al archivo principal de JavaScript -->
+    <!-- MODAL REGISTRAR COBRO DE CUOTA (Inspirado en Central BJJ) -->
+    <div
+      id="modal-cobro"
+      class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50"
+    >
+      <div
+        class="bg-slate-800 border border-slate-700 rounded-xl max-w-md w-full p-6 shadow-2xl relative"
+      >
+        <button
+          id="cerrar-modal-cobro"
+          class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold"
+        >
+          &times;
+        </button>
+        <h3 class="text-xl font-bold text-white mb-1">
+          Registrar cobro ·
+          <span id="cobro-mes-titulo" class="text-amber-400"></span>
+        </h3>
+        <p id="cobro-alumno-nombre" class="text-sm text-slate-400 mb-4"></p>
+
+        <form id="form-registrar-cobro" class="space-y-4">
+          <input type="hidden" id="cobro-alumno-id" />
+
+          <!-- Botones rápidos de monto fijo -->
+          <div>
+            <span class="block text-xs text-slate-400 mb-1.5"
+              >Selección rápida:</span
+            >
+            <div class="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                id="btn-preset-completa"
+                class="bg-slate-900 hover:bg-slate-700 border border-emerald-500/40 text-emerald-400 text-xs py-1.5 px-2 rounded font-semibold transition"
+              >
+                Completa
+              </button>
+              <button
+                type="button"
+                id="btn-preset-parcial"
+                class="bg-slate-900 hover:bg-slate-700 border border-amber-500/40 text-amber-400 text-xs py-1.5 px-2 rounded font-semibold transition"
+              >
+                Media cuota
+              </button>
+              <button
+                type="button"
+                id="btn-preset-pendiente"
+                class="bg-slate-900 hover:bg-slate-700 border border-rose-500/40 text-rose-400 text-xs py-1.5 px-2 rounded font-semibold transition"
+              >
+                Pendiente ($0)
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1"
+                >Monto abonado ($)</label
+              >
+              <input
+                type="number"
+                id="cobro-monto"
+                min="0"
+                step="500"
+                required
+                class="w-full px-3 py-2 bg-slate-900 border border-slate-600 rounded-lg text-white font-bold focus:ring-2 focus:ring-amber-500"
+              />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1"
+                >Medio de pago</label
+              >
+              <select
+                id="cobro-medio"
+                class="w-full px-3 py-2 bg-slate-900 border border-slate-600 rounded-lg text-white focus:ring-2 focus:ring-amber-500"
+              >
+                <option value="Efectivo">Efectivo</option>
+                <option value="Transferencia">Transferencia</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              id="btn-cancelar-cobro"
+              class="bg-slate-700 hover:bg-slate-600 text-slate-200 px-4 py-2 rounded-lg text-sm transition"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="bg-amber-600 hover:bg-amber-700 text-slate-950 font-bold px-4 py-2 rounded-lg text-sm transition shadow-md"
+            >
+              Guardar Cobro
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <script type="module" src="./js/app.js"></script>
   </body>
 </html>

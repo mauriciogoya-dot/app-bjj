@@ -20,7 +20,8 @@ export class Alumno {
     this.cinturon = cinturon;
     this.grados = parseInt(grados);
     this.estado = estado; // 'Activo', 'A prueba', 'Inactivo'
-    this.pagos = pagos; // { 'YYYY-MM': 'Al día' / 'Pendiente' / 'Parcial' }
+    // pagos soporta formato antiguo ('Al día') y nuevo ({ estado: 'Al día', monto: 45000, medio: 'Transferencia' })
+    this.pagos = pagos;
     this.observaciones = observaciones;
   }
 
@@ -29,12 +30,38 @@ export class Alumno {
     Alumno.sincronizarStorage();
   }
 
-  obtenerEstadoCuota(mesAnio) {
-    return this.pagos[mesAnio] || "Pendiente";
+  // Normaliza el pago del mes para compatibilidad con datos anteriores
+  obtenerDetallePago(mesAnio, valorCuotaDefault = 45000) {
+    const registro = this.pagos[mesAnio];
+    if (!registro || registro === "Pendiente") {
+      return { estado: "Pendiente", monto: 0, medio: "-" };
+    }
+    if (typeof registro === "string") {
+      const monto =
+        registro === "Al día"
+          ? valorCuotaDefault
+          : registro === "Parcial"
+            ? valorCuotaDefault / 2
+            : 0;
+      return { estado: registro, monto, medio: "Efectivo" };
+    }
+    return {
+      estado: registro.estado || "Pendiente",
+      monto: parseFloat(registro.monto) || 0,
+      medio: registro.medio || "Efectivo",
+    };
   }
 
-  setEstadoCuota(mesAnio, estado) {
-    this.pagos[mesAnio] = estado;
+  obtenerEstadoCuota(mesAnio) {
+    return this.obtenerDetallePago(mesAnio).estado;
+  }
+
+  registrarPago(mesAnio, estado, monto, medio = "Efectivo") {
+    this.pagos[mesAnio] = {
+      estado,
+      monto: parseFloat(monto) || 0,
+      medio,
+    };
     Alumno.sincronizarStorage();
   }
 
@@ -75,6 +102,48 @@ export class Alumno {
     ).length;
   }
 
+  // Calcula progreso hacia el próximo grado o cambio de faixa según reglas configuradas
+  calcularProgresoGraduacion(asistenciasGlobales, reglasGraduacion) {
+    const totalClases = this.obtenerTotalAsistencias(asistenciasGlobales);
+    const clasesPorGrado = reglasGraduacion[this.cinturon] || 40;
+
+    if (this.cinturon === "Negro" || clasesPorGrado <= 0) {
+      return {
+        etiqueta: "Faixa Preta",
+        actual: totalClases,
+        meta: 0,
+        porcentaje: 100,
+        listo: false,
+      };
+    }
+
+    // Meta acumulada según grado actual (ej: si tiene 1 grado y son 40 por grado, busca llegar a 80 para el 2º)
+    const siguienteGrado = this.grados + 1;
+    const metaClases = siguienteGrado * clasesPorGrado;
+    const clasesEnTramo = Math.max(
+      0,
+      totalClases - this.grados * clasesPorGrado,
+    );
+    const porcentaje = Math.min(
+      100,
+      Math.round((clasesEnTramo / clasesPorGrado) * 100),
+    );
+    const listo = totalClases >= metaClases;
+
+    const etiqueta =
+      this.grados < 4 ? `${siguienteGrado}.º grado` : "Cambio de cinturón";
+
+    return {
+      etiqueta,
+      actual: clasesEnTramo,
+      meta: clasesPorGrado,
+      totalClases,
+      metaTotal: metaClases,
+      porcentaje,
+      listo,
+    };
+  }
+
   static eliminar(id) {
     Alumno.alumnos = Alumno.alumnos.filter((a) => a.id !== id);
     Alumno.sincronizarStorage();
@@ -95,7 +164,6 @@ export class Alumno {
       (a) => a.estado === "Inactivo",
     ).length;
 
-    // Calculamos cuotas al día y pendientes específicamente sobre los alumnos Activos
     const cuotasAlDia = listaActivos.filter(
       (a) => a.obtenerEstadoCuota(mesAnio) === "Al día",
     ).length;
